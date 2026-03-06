@@ -19,4 +19,8 @@ class Post extends Model
     return $this->hasMany(Comment::class);
 }
 
+        public function status(){
+        return $this->belongsTo(PostStatus::class);
+    }
+
 }
