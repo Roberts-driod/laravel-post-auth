@@ -2,9 +2,27 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommentController;
 
-Route::resource('posts', PostController::class);
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+
+// Routes  for post
+
+Route::resource('posts', PostController::class);
+
+Route::apiResource('posts.comments', CommentController::class)
+    ->middleware('auth:sanctum');
+
+
+// AUTH
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+Route::post('/test', [AuthController::class, 'test']);
