@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\PostStatus;
+use App\Models\Post;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,19 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $statuses = [
-            'published',
-            'draft',
-            'scheduled',
-            'review',
-            'archived',
-            'deleted',
-        ];
-
-        foreach ($statuses as $statusName) {
-            Status::create([
-                'name' => $statusName,
-            ]);
-        }
+        $this->call([
+            PostStatusSeeder::class,
+            UserSeeder::class,
+            PostSeeder::class
+        ]);
     }
 }

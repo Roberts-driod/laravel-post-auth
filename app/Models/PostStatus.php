@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class PostStatus extends Model
 {
         protected $fillable = [
-            ""
-        ]
+            "name", "description"
+        ];
 
         public function posts(){
-        return $this->hasMany(Post::class);
+        return $this->hasMany(Post::class,  'status_id');
     }
 }

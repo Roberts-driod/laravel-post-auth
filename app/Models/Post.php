@@ -9,7 +9,11 @@ class Post extends Model
 {
     use HasFactory;
 
-    protected $fillable = ["title" , "body"];
+    protected $fillable = ["title" , "body",'status_id'];
+
+    protected $attributes = [
+        'status_id' => 1
+    ];
 
     public function user(){
         return $this->belongsTo(User::class);
@@ -20,7 +24,7 @@ class Post extends Model
 }
 
         public function status(){
-        return $this->belongsTo(PostStatus::class);
+        return $this->belongsTo(PostStatus::class,  'status_id');
     }
 
 }

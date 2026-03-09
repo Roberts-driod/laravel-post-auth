@@ -24,6 +24,7 @@ class StorePostRequest extends FormRequest
         return [
             'title' => 'required|max:255',
             'body' => 'required',
+            'status_id' => 'nullable|exists:post_statuses,id',
         ];
     }
 }

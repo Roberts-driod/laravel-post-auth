@@ -24,6 +24,7 @@ class UpdatePostRequest extends FormRequest
         return [
             'title' => 'sometimes|max:255',
             'body' => 'sometimes',
+            'status_id' => 'sometimes|exists:post_statuses,id',
         ];
     }
 }

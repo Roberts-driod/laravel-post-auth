@@ -25,8 +25,11 @@ class PostController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $Post = Post::all();
-        return $Post;
+        $post = Post::whereHas("status", function($query) {
+            $query->where('name', 'published');
+        })->get();
+        
+        return $post;
     }
 
 // response()->json($Post);
@@ -46,9 +49,13 @@ class PostController extends Controller implements HasMiddleware
     /**
      * Display the specified resource.
      */
-    public function show(Post $post)
+    public function show( Post $post)
     {
-        $post->load('comments');
+
+        if ($post->status->name !== 'published') {
+            abort(403, 'You cannot view this post');
+        }
+
         return $post;
     }
 

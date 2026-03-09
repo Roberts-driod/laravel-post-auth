@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
-
+use App\Http\Controllers\PostStatusController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -16,9 +16,13 @@ Route::get('/user', function (Request $request) {
 
 Route::resource('posts', PostController::class);
 
-Route::apiResource('posts.comments', CommentController::class)
-    ->middleware('auth:sanctum');
+Route::apiResource('posts.comments', CommentController::class);
+    // ->middleware('auth:sanctum');
+    
+Route::post('posts/{post}/comments/{comment}/flag', [CommentController::class, 'flag']);
 
+Route::Resource('status', PostStatusController::class)
+    ->middleware('auth:sanctum');
 
 // AUTH
 
