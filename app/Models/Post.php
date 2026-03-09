@@ -27,4 +27,10 @@ class Post extends Model
         return $this->belongsTo(PostStatus::class,  'status_id');
     }
 
+        protected static function booted()
+    {
+        static::addGlobalScope('published', function ($builder) {
+            $builder->where('is_published', true);
+        });
+    }
 }
